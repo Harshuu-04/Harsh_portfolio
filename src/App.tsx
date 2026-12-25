@@ -10,6 +10,8 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { LiquidBackground } from './components/LiquidBackground';
 import { ResearchSection } from './components/ResearchSection';
+import { ResumeViewerModal } from './components/ResumeViewerModal';
+import { ScrollMascot } from './components/ScrollMascot';
 import { SkillsShowcase3D } from './components/SkillsShowcase3D';
 import { WorkSection } from './components/WorkSection';
 import type { CertificationItem, ProjectItem } from './data/portfolio';
@@ -18,6 +20,7 @@ import { useCopyToClipboard } from './hooks/useCopyToClipboard';
 export default function App() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeCertificate, setActiveCertificate] = useState<CertificationItem | null>(null);
+  const [cvOpen, setCvOpen] = useState(false);
   const { copiedKey, copyText } = useCopyToClipboard(2000);
 
   const handleCloseDrawer = useCallback(() => {
@@ -26,6 +29,14 @@ export default function App() {
 
   const handleCloseCertificate = useCallback(() => {
     setActiveCertificate(null);
+  }, []);
+
+  const handleOpenCv = useCallback(() => {
+    setCvOpen(true);
+  }, []);
+
+  const handleCloseCv = useCallback(() => {
+    setCvOpen(false);
   }, []);
 
   return (
@@ -37,7 +48,7 @@ export default function App() {
         <Header />
 
         <main className="flex-1">
-          <HeroSection copiedKey={copiedKey} onCopy={copyText} />
+          <HeroSection copiedKey={copiedKey} onCopy={copyText} onOpenCv={handleOpenCv} />
           <AboutSection />
           <WorkSection onSelectProject={setActiveProject} />
           <ExperienceSection />
@@ -47,14 +58,18 @@ export default function App() {
           <SkillsShowcase3D />
         </main>
 
-        <FooterSection copiedKey={copiedKey} onCopy={copyText} />
+        <FooterSection copiedKey={copiedKey} onCopy={copyText} onOpenCv={handleOpenCv} />
       </div>
+
+      {/* Experimental scroll-jumping mascot (testing only — remove this line to disable) */}
+      <ScrollMascot />
 
       <CaseStudyDrawer project={activeProject} onClose={handleCloseDrawer} />
       <CertificateViewerModal
         certificate={activeCertificate}
         onClose={handleCloseCertificate}
       />
+      <ResumeViewerModal open={cvOpen} onClose={handleCloseCv} />
     </div>
   );
 }

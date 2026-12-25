@@ -1,12 +1,13 @@
-import { Check, ExternalLink } from 'lucide-react';
+import { Check, ExternalLink, FileText } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface FooterSectionProps {
   copiedKey: string | null;
   onCopy: (value: string, key: string) => void;
+  onOpenCv: () => void;
 }
 
-export function FooterSection({ copiedKey, onCopy }: FooterSectionProps) {
+export function FooterSection({ copiedKey, onCopy, onOpenCv }: FooterSectionProps) {
   const emailCopied = copiedKey === 'footer-email';
   const phoneCopied = copiedKey === 'footer-phone';
 
@@ -76,7 +77,15 @@ export function FooterSection({ copiedKey, onCopy }: FooterSectionProps) {
             <span>{new Date().getFullYear()}</span>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
+            <button
+              type="button"
+              onClick={onOpenCv}
+              className="inline-flex items-center gap-1.5 text-[#E5E7EB] hover:text-white transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>CV</span>
+            </button>
             <a
               href={PROFILE.githubUrl}
               target="_blank"

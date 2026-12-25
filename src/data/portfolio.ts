@@ -83,6 +83,21 @@ export interface HeroSkillBlock {
   description: string;
 }
 
+export interface CvConfig {
+  title: string;
+  subtitle: string;
+  /** Easy-to-replace path under public/ (e.g. "/cv/harsh-deshwal-cv.pdf" or ".jpg"/".png") */
+  filePath: string;
+  downloadName: string;
+}
+
+export const CV_CONFIG: CvConfig = {
+  title: 'Harsh Deshwal — Curriculum Vitae',
+  subtitle: 'B.Tech CSE, MSIT · Software, Data & Systems',
+  filePath: '/cv/harsh-deshwal-cv.pdf',
+  downloadName: 'Harsh-Deshwal-CV.pdf',
+};
+
 export const PROFILE = {
   name: 'Harsh Deshwal',
   monogram: 'HARSH DESHWAL',
