@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Times New Roman", Times, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --surface: #050505;
+  --surface-deep: #000000;
+  --surface-elevated: #0A0A0C;
+  --surface-drawer: #070708;
+  --ink: #E5E7EB;
+  --ink-silver: #D8DCE2;
+  --ink-muted: #9CA3AF;
+  --ink-subtle: #78808C;
+  --rule: rgba(229, 231, 235, 0.16);
+  --rule-strong: rgba(229, 231, 235, 0.34);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-deep);
+    color: var(--ink);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-deep);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    letter-spacing: 0.01em;
+    cursor: default;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: #E5E7EB;
+    color: #050505;
+  }
+
+  :focus-visible {
+    outline: 1px solid #E5E7EB;
+    outline-offset: 3px;
+  }
+}
+
+.font-classic {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.font-meta-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums-classic {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
