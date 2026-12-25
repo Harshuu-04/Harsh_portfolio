@@ -83,7 +83,7 @@ export const PROFILE = {
   phoneHref: 'tel:+917982287011',
   githubUrl: 'https://github.com/Harshuu-04',
   githubLabel: 'github.com/Harshuu-04',
-  linkedinUrl: 'https://www.linkedin.com/search/results/people/?keywords=Harsh%20Deshwal%20MSIT',
+  linkedinUrl: 'https://www.linkedin.com/in/harsh-deshwal-69b441323/',
   location: 'New Delhi, India',
 };
 
