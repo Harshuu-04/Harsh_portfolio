@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface FooterSectionProps {
@@ -17,70 +17,52 @@ export function FooterSection({ copiedKey, onCopy }: FooterSectionProps) {
           Contact
         </h2>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--rule)]">
-          <div className="border-r border-b border-[var(--rule)] p-6 sm:p-8 bg-[#050505]/85 flex flex-col justify-between gap-5">
-            <span className="text-[12px] text-[#9CA3AF]">Email</span>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="text-lg text-[#E5E7EB] hover:text-white transition-colors break-all"
-              >
-                {PROFILE.email}
-              </a>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+          <div className="flex flex-col items-start gap-2.5">
+            <span className="text-[12px] font-meta-mono tracking-[0.04em] text-[#9CA3AF]">
+              Email
+            </span>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
               <button
                 type="button"
                 onClick={() => onCopy(PROFILE.email, 'footer-email')}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 border text-[11px] font-meta-mono tracking-[0.06em] whitespace-nowrap shrink-0 transition-colors ${
-                  emailCopied
-                    ? 'border-[#E5E7EB] bg-[#E5E7EB] text-[#050505]'
-                    : 'border-[var(--rule-strong)] text-[#E5E7EB] hover:bg-[#E5E7EB] hover:text-[#050505]'
-                }`}
+                title="Click to copy email"
+                className="text-left text-[clamp(1.35rem,2.5vw,2.05rem)] font-normal leading-tight text-[#E5E7EB] hover:text-white hover:[text-shadow:0_0_20px_rgba(229,231,235,0.28)] border-b border-transparent hover:border-[#E5E7EB] pb-1 transition-all break-all sm:break-normal"
               >
-                {emailCopied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>COPIED</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>COPY</span>
-                  </>
-                )}
+                {PROFILE.email}
               </button>
+              <span aria-live="polite" className="inline-flex items-center min-w-[60px]">
+                {emailCopied && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-meta-mono tracking-[0.06em] text-[#D8DCE2]">
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copied</span>
+                  </span>
+                )}
+              </span>
             </div>
           </div>
 
-          <div className="border-r border-b border-[var(--rule)] p-6 sm:p-8 bg-[#050505]/85 flex flex-col justify-between gap-5">
-            <span className="text-[12px] text-[#9CA3AF]">Phone</span>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <a
-                href={PROFILE.phoneHref}
-                className="text-lg tabular-nums-classic text-[#E5E7EB] hover:text-white transition-colors"
-              >
-                {PROFILE.phone}
-              </a>
+          <div className="flex flex-col items-start gap-2.5">
+            <span className="text-[12px] font-meta-mono tracking-[0.04em] text-[#9CA3AF]">
+              Phone
+            </span>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
               <button
                 type="button"
                 onClick={() => onCopy(PROFILE.phone, 'footer-phone')}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 border text-[11px] font-meta-mono tracking-[0.06em] whitespace-nowrap shrink-0 transition-colors ${
-                  phoneCopied
-                    ? 'border-[#E5E7EB] bg-[#E5E7EB] text-[#050505]'
-                    : 'border-[var(--rule-strong)] text-[#E5E7EB] hover:bg-[#E5E7EB] hover:text-[#050505]'
-                }`}
+                title="Click to copy phone number"
+                className="text-left text-[clamp(1.35rem,2.5vw,2.05rem)] font-normal leading-tight tabular-nums-classic text-[#E5E7EB] hover:text-white hover:[text-shadow:0_0_20px_rgba(229,231,235,0.28)] border-b border-transparent hover:border-[#E5E7EB] pb-1 transition-all"
               >
-                {phoneCopied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>COPIED</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>COPY</span>
-                  </>
-                )}
+                {PROFILE.phone}
               </button>
+              <span aria-live="polite" className="inline-flex items-center min-w-[60px]">
+                {phoneCopied && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-meta-mono tracking-[0.06em] text-[#D8DCE2]">
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copied</span>
+                  </span>
+                )}
+              </span>
             </div>
           </div>
         </div>

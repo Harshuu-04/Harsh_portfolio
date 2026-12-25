@@ -24,7 +24,7 @@ export function Header() {
           {PROFILE.monogram}
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -39,7 +39,7 @@ export function Header() {
         <div className="flex items-center shrink-0">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="hidden md:inline-flex items-center h-9 px-4 border border-[var(--rule-strong)] text-[13px] text-[#E5E7EB] hover:bg-[#E5E7EB] hover:text-[#050505] transition-colors whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex items-center h-9 px-4 border border-[var(--rule-strong)] text-[13px] text-[#E5E7EB] hover:bg-[#E5E7EB] hover:text-[#050505] transition-colors whitespace-nowrap shrink-0"
           >
             Email
           </a>
@@ -49,7 +49,7 @@ export function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 border border-[var(--rule-strong)] text-[#E5E7EB] hover:bg-[#0D0E10] transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-[var(--rule-strong)] text-[#E5E7EB] hover:bg-[#0D0E10] transition-colors"
           >
             {mobileOpen ? (
               <X className="w-4 h-4" aria-hidden="true" />
@@ -63,7 +63,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[var(--rule)] bg-[#050505] px-5 py-3 flex flex-col divide-y divide-[var(--rule)]"
+          className="lg:hidden border-t border-[var(--rule)] bg-[#050505] px-5 py-3 flex flex-col divide-y divide-[var(--rule)]"
         >
           {NAV_LINKS.map((link) => (
             <a

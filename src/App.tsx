@@ -1,22 +1,31 @@
 import { useCallback, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
+import { CertificateViewerModal } from './components/CertificateViewerModal';
+import { CertificationsSection } from './components/CertificationsSection';
+import { EducationSection } from './components/EducationSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { FooterSection } from './components/FooterSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { LiquidBackground } from './components/LiquidBackground';
-import { ResearchEducationSection } from './components/ResearchEducationSection';
+import { ResearchSection } from './components/ResearchSection';
 import { SkillsShowcase3D } from './components/SkillsShowcase3D';
 import { WorkSection } from './components/WorkSection';
-import type { ProjectItem } from './data/portfolio';
+import type { CertificationItem, ProjectItem } from './data/portfolio';
 import { useCopyToClipboard } from './hooks/useCopyToClipboard';
 
 export default function App() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeCertificate, setActiveCertificate] = useState<CertificationItem | null>(null);
   const { copiedKey, copyText } = useCopyToClipboard(2000);
 
   const handleCloseDrawer = useCallback(() => {
     setActiveProject(null);
+  }, []);
+
+  const handleCloseCertificate = useCallback(() => {
+    setActiveCertificate(null);
   }, []);
 
   return (
@@ -29,9 +38,12 @@ export default function App() {
 
         <main className="flex-1">
           <HeroSection copiedKey={copiedKey} onCopy={copyText} />
+          <AboutSection />
           <WorkSection onSelectProject={setActiveProject} />
           <ExperienceSection />
-          <ResearchEducationSection />
+          <ResearchSection />
+          <CertificationsSection onSelectCertificate={setActiveCertificate} />
+          <EducationSection />
           <SkillsShowcase3D />
         </main>
 
@@ -39,6 +51,10 @@ export default function App() {
       </div>
 
       <CaseStudyDrawer project={activeProject} onClose={handleCloseDrawer} />
+      <CertificateViewerModal
+        certificate={activeCertificate}
+        onClose={handleCloseCertificate}
+      />
     </div>
   );
 }

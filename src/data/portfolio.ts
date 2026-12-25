@@ -43,9 +43,20 @@ export interface ExperienceItem {
 }
 
 export interface CertificationItem {
+  id: string;
   title: string;
   issuer: string;
+  date?: string;
   detail: string;
+  /** Easy-to-replace path under public/ (e.g. "/certificates/nvidia-ai-infra.jpg" or ".pdf") */
+  filePath: string;
+}
+
+export interface AboutProfile {
+  eyebrow: string;
+  lead: string;
+  paragraphs: string[];
+  details: Array<{ label: string; value: string }>;
 }
 
 export interface EducationItem {
@@ -287,6 +298,22 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
+export const ABOUT: AboutProfile = {
+  eyebrow: 'Profile',
+  lead: 'Third-year B.Tech Computer Science & Engineering student at Maharaja Surajmal Institute of Technology (MSIT), New Delhi (CGPA: 8.82 / 10).',
+  paragraphs: [
+    'Focused on building reliable backend systems, full-stack web applications, and well-structured data workflows. My work spans transactional APIs, relational database engineering, containerization, and reproducible automation — approached with equal care across software development, data/analytics, and systems engineering.',
+    'As a Database Manager Intern at Ethereal Informatics, I worked directly with live SQL-based banking datasets, executing cleaning, validation, and transformation queries under strict accuracy and integrity requirements.',
+    'Beyond coursework and engineering projects, I serve as Head Student Placement Coordinator at MSIT and Developer Advocate at HackQuest, alongside co-authoring award-winning research in AI/ML & Blockchain presented at NMIC 2026.',
+  ],
+  details: [
+    { label: 'Education', value: 'B.Tech CSE, MSIT · 8.82 / 10' },
+    { label: 'Experience', value: 'Database Manager Intern, Ethereal Informatics' },
+    { label: 'Community', value: 'Head Placement Coordinator · HackQuest Advocate' },
+    { label: 'Focus Areas', value: 'Software Dev · Data & SQL · Systems' },
+  ],
+};
+
 export const RESEARCH = {
   conference: 'NMIC 2026',
   title: 'BlockAid Nexus: A Blockchain-Based Platform for Transparent Disaster Relief Distribution',
@@ -296,31 +323,43 @@ export const RESEARCH = {
   awardContext: 'NMIC 2026',
 };
 
-export const CERTIFICATIONS: CertificationItem[] = [
+/**
+ * Central certificates list powering both the Certifications section and the Certificate Viewer modal.
+ * Drop actual certificate images (.jpg/.png/.webp) or PDFs (.pdf) into `public/certificates/`
+ * using the matching filenames below (or update `filePath` here).
+ */
+export const CERTIFICATES: CertificationItem[] = [
   {
+    id: 'nvidia-ai-infra',
     title: 'AI Infrastructure and Operations Fundamentals',
-    issuer: 'NVIDIA Training (Coursera, Dec 2, 2026)',
+    issuer: 'NVIDIA Training (Coursera)',
+    date: 'Dec 2, 2026',
     detail: 'GPU/CPU compute, AI clusters, networking, provisioning, orchestration, and MLOps.',
+    filePath: '/certificates/nvidia-ai-infra.jpg',
   },
   {
+    id: 'aws-cli',
     title: 'AWS CLI: Getting Started',
-    issuer: 'Amazon Web Services',
+    issuer: 'AWS Training',
     detail: 'Terminal-based AWS service management.',
+    filePath: '/certificates/aws-cli.jpg',
   },
 ];
+
+export const CERTIFICATIONS: CertificationItem[] = CERTIFICATES;
 
 export const EDUCATION: EducationItem[] = [
   {
     institution: 'Maharaja Surajmal Institute of Technology, New Delhi',
-    degree: 'B.Tech in Computer Science & Engineering',
+    degree: 'Bachelor of Technology — Computer Science & Engineering',
     period: '2024–2028',
     score: 'CGPA: 8.82 / 10',
   },
   {
     institution: 'Kendriya Vidyalaya',
-    degree: 'Senior Secondary & Secondary Schooling',
+    degree: 'Senior Secondary (Class XII) · Secondary (Class X)',
     period: 'Schooling',
-    score: 'Class XII: 92% | Class X: 88.6%',
+    score: 'Class XII: 92%  |  Class X: 88.6%',
   },
 ];
 
@@ -387,9 +426,12 @@ export const STACK_MATRIX: StackCategory[] = [
 ];
 
 export const NAV_LINKS = [
+  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Research', href: '#research' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Education', href: '#education' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];

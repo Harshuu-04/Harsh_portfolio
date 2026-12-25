@@ -47,7 +47,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
 
                 <div className="lg:col-span-2 flex lg:justify-end items-center pt-1">
                   <span className="inline-flex items-center gap-1.5 text-[13px] text-[#D8DCE2] group-hover:text-white transition-colors whitespace-nowrap">
-                    <span>Case Study</span>
+                    <span>Explore</span>
                     <ArrowUpRight
                       className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
